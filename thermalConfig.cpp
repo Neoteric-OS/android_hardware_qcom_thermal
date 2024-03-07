@@ -3607,6 +3607,103 @@ namespace thermal {
 		},
 	};
 
+	std::vector<std::string> cpu_sensors_volcano = {
+		"cpu-0-0-0",
+		"cpu-0-1-0",
+		"cpu-0-2-0",
+		"cpu-1-0-0",
+		"cpu-1-1-0",
+		"cpu-1-2-0",
+		"cpu-1-3-0",
+		"cpu-1-3-1",
+	};
+
+	std::vector<struct target_therm_cfg> volcano_common = {
+		{
+			TemperatureType::CPU,
+			cpu_sensors_volcano,
+			"",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpuss-0" },
+			"GPU0",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+		},
+		{
+			TemperatureType::GPU,
+			{ "gpuss-1" },
+			"GPU1",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nsphvx-0" },
+			"nsp0",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nsphvx-1" },
+			"nsp1",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nsphmx-0" },
+			"nsp2",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+		},
+		{
+			TemperatureType::NPU,
+			{ "nsphmx-1" },
+			"nsp3",
+			{
+			[SEVERE] = 95000,
+			[SHUTDOWN] = 115000,
+			},
+			true,
+		},
+	};
+
+	std::vector<struct target_therm_cfg>  volcano_specific = {
+		{
+			TemperatureType::SKIN,
+			{ "sys-therm-0" },
+			"skin",
+			{
+			[SEVERE] = 60000,
+			[SHUTDOWN] = 95000,
+			},
+			true,
+		},
+	};
+
 	const std::unordered_map<int, std::vector<struct target_therm_cfg>>
 		msm_soc_map = {
 		{417, sensor_cfg_bengal}, // bengal
@@ -3684,6 +3781,8 @@ namespace thermal {
 		{727, alor_common}, // Molokai APQ
 		{555, hamoa_common}, // Hamoa
 		{635, purwa_common}, // Purwa
+		{636, volcano_common}, //milos
+		{640, volcano_common}, //milos6
 		{724, chora_common}, // Skyros
 		{744, chora_common}, //APQ Skyros
 		{733, malabar_common}, //Aldabara
@@ -3746,6 +3845,8 @@ namespace thermal {
 		{727, alor_specific}, //Molokai APQ
 		{555, hamoa_specific}, // Hamoa
 		{635, purwa_specific}, // Purwa
+		{636, volcano_specific}, //milos
+		{640, volcano_specific}, //milos6
 		{724, chora_specific}, // Skyros
 		{744, chora_specific}, //APQ Skyros
 		{733, malabar_specific}, // Aldabra
