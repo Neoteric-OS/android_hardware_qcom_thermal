@@ -3661,16 +3661,6 @@ namespace thermal {
 		},
 		{
 			TemperatureType::NPU,
-			{ "nsphvx-1" },
-			"nsp1",
-			{
-			[SEVERE] = 95000,
-			[SHUTDOWN] = 115000,
-			},
-			true,
-		},
-		{
-			TemperatureType::NPU,
 			{ "nsphmx-0" },
 			"nsp2",
 			{
