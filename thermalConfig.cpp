@@ -3812,6 +3812,7 @@ namespace thermal {
 		std::string soc_val;
 		int ct = 0;
 		bool read_ok = false;
+		limitp = 0;
 
 		do {
 			if (cmnInst.readFromFile(socIDPath, soc_val) <= 0) {
